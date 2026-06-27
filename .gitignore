@@ -15,3 +15,9 @@ dist/
 
 # VS Code settings (optional)
 .vscode/
+
+node_modules/
+dist/
+.env
+.DS_Store
+.vscode/
