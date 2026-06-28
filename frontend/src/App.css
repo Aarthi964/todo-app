@@ -1,37 +1,68 @@
 .app{
-
-  width:750px;
-
+  width:800px;
   margin:40px auto;
-
   background:white;
-
   border-radius:15px;
-
   padding:30px;
-
-  box-shadow:0 10px 30px rgba(0,0,0,.08);
-
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
 }
 
 h1{
-
   text-align:center;
-
-  color:#1e3a8a;
-
   margin-bottom:25px;
+  color:#2563eb;
+}
 
-  font-size:34px;
+.search-box{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  margin-bottom:20px;
+  font-size:16px;
+}
 
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.filters button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#e5e7eb;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.filters .active{
+  background:#2563eb;
+  color:white;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-around;
+  background:#f8fafc;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:25px;
+}
+
+.stats div{
+  text-align:center;
+}
+
+.stats h3{
+  color:#2563eb;
+  font-size:28px;
 }
 
 .empty{
-
   text-align:center;
-
-  color:#777;
-
-  margin-top:30px;
-
+  color:#6b7280;
+  padding:40px;
 }

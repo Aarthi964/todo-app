@@ -6,47 +6,51 @@ import "../App.css";
 
 function TodoList() {
   const [todos, setTodos] = useState([]);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all");
 
-  // Load all todos
   const loadTodos = async () => {
     try {
       const res = await API.get("/todos");
       setTodos(res.data);
     } catch (err) {
-      console.error("Error loading todos:", err);
+      console.error(err);
     }
   };
 
-  // Load todos when component mounts
   useEffect(() => {
-    const fetchTodos = async () => {
-      await loadTodos();
-    };
-
+    async function fetchTodos() {
+      try {
+        const res = await API.get("/todos");
+        setTodos(res.data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  
     fetchTodos();
   }, []);
 
-  // Add new todo
   const addTodo = async (todo) => {
     try {
       await API.post("/todos", todo);
       loadTodos();
     } catch (err) {
-      console.error("Error adding todo:", err);
+      console.error(err);
     }
   };
 
-  // Delete todo
   const deleteTodo = async (id) => {
-    try {
-      await API.delete(`/todos/${id}`);
-      loadTodos();
-    } catch (err) {
-      console.error("Error deleting todo:", err);
+    if (window.confirm("Are you sure you want to delete this todo?")) {
+      try {
+        await API.delete(`/todos/${id}`);
+        loadTodos();
+      } catch (err) {
+        console.error(err);
+      }
     }
   };
 
-  // Toggle completed status
   const toggleTodo = async (id) => {
     try {
       const todo = todos.find((t) => t.id === id);
@@ -58,28 +62,81 @@ function TodoList() {
 
       loadTodos();
     } catch (err) {
-      console.error("Error updating todo:", err);
+      console.error(err);
     }
   };
 
+  const filteredTodos = todos
+    .filter((todo) => {
+      if (filter === "completed") return todo.completed;
+      if (filter === "pending") return !todo.completed;
+      return true;
+    })
+    .filter((todo) =>
+      todo.title.toLowerCase().includes(search.toLowerCase())
+    );
+
   return (
     <div className="app">
-      <h1>📝 Todo Application</h1>
+      <h1>📝 My Todo Manager</h1>
+
+      <input
+        className="search-box"
+        type="text"
+        placeholder="🔍 Search todos..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <div className="filters">
+        <button
+          className={filter === "all" ? "active" : ""}
+          onClick={() => setFilter("all")}
+        >
+          All
+        </button>
+
+        <button
+          className={filter === "pending" ? "active" : ""}
+          onClick={() => setFilter("pending")}
+        >
+          Pending
+        </button>
+
+        <button
+          className={filter === "completed" ? "active" : ""}
+          onClick={() => setFilter("completed")}
+        >
+          Completed
+        </button>
+      </div>
+
+      <div className="stats">
+        <div>
+          <h3>{todos.length}</h3>
+          <p>Total</p>
+        </div>
+
+        <div>
+          <h3>{todos.filter((t) => t.completed).length}</h3>
+          <p>Completed</p>
+        </div>
+
+        <div>
+          <h3>{todos.filter((t) => !t.completed).length}</h3>
+          <p>Pending</p>
+        </div>
+      </div>
 
       <TodoForm onAdd={addTodo} />
 
-      {todos.length === 0 ? (
-        <p
-          style={{
-            textAlign: "center",
-            marginTop: "20px",
-            color: "#666",
-          }}
-        >
-          No Todos Found
-        </p>
+      {filteredTodos.length === 0 ? (
+        <div className="empty">
+          <h2>📭 No Todos Found</h2>
+          <p>Add a new task or change your search/filter.</p>
+        </div>
       ) : (
-        todos.map((todo) => (
+        filteredTodos.map((todo) => (
           <TodoCard
             key={todo.id}
             todo={todo}

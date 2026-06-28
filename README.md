@@ -1,50 +1,66 @@
 # 📝 Todo Application
 
-A full-stack Todo Application built using **React**, **Node.js**, and **Express.js** with data stored in a local JSON file.
+A full-stack Todo Application built using **React**, **Node.js**, and **Express.js**. The application allows users to create, view, update, delete, search, and manage todos through a clean and responsive user interface. Todo data is stored in a local JSON file and accessed through RESTful APIs.
 
 ---
 
-## 📌 Features
+## ✨ Features
 
-- View all todos
-- Add new todos
-- Delete todos
-- Mark todos as completed/pending
-- View individual todo details
-- RESTful API integration
-- Responsive and modern user interface
+### Core Features
+
+* ✅ View all todos
+* ✅ Add a new todo
+* ✅ Delete a todo
+* ✅ Mark todo as Completed/Pending
+* ✅ View individual todo details
+* ✅ RESTful API integration
+* ✅ Responsive and user-friendly interface
+
+### Extra Features
+
+* 🔍 Search todos by title
+* 🎯 Filter Completed and Pending todos
+* 🗑️ Delete confirmation dialog
+* 📭 Empty state message when no todos exist
+* 🎨 Modern and attractive UI
+* ⚡ Instant UI updates after CRUD operations
 
 ---
 
 ## 🛠 Tech Stack
 
 ### Frontend
-- React
-- Vite
-- Axios
-- React Router DOM
-- CSS3
+
+* React
+* Vite
+* React Router DOM
+* Axios
+* CSS3
 
 ### Backend
-- Node.js
-- Express.js
-- UUID
 
-### Database
-- JSON File (`todos.json`)
+* Node.js
+* Express.js
+* UUID
+
+### Storage
+
+* Local JSON File (`todos.json`)
 
 ---
 
 ## 📂 Project Structure
 
-```
+```text
 todo-app
 │
 ├── backend
 │   ├── controllers
-│   ├── routes
-│   ├── models
 │   ├── data
+│   │   └── todos.json
+│   ├── models
+│   ├── routes
+│   ├── package.json
 │   └── server.js
 │
 ├── frontend
@@ -52,23 +68,30 @@ todo-app
 │   │   ├── components
 │   │   ├── pages
 │   │   ├── services
-│   │   └── App.jsx
-│   └── package.json
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── main.jsx
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
 │
 └── README.md
 ```
 
 ---
 
-## 🚀 Installation
+## 🚀 Installation & Setup
 
-### Clone Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/Aarthi964/todo-app.git
+cd todo-app
 ```
 
-### Backend
+---
+
+### Backend Setup
 
 ```bash
 cd backend
@@ -76,15 +99,17 @@ npm install
 npm start
 ```
 
-Runs on
+Backend runs on:
 
-```
+```text
 http://localhost:3000
 ```
 
 ---
 
-### Frontend
+### Frontend Setup
+
+Open another terminal.
 
 ```bash
 cd frontend
@@ -92,32 +117,47 @@ npm install
 npm run dev
 ```
 
-Runs on
+Frontend runs on:
 
-```
+```text
 http://localhost:5173
 ```
 
 ---
 
-## 📡 API Endpoints
+## 📡 REST API Endpoints
 
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| GET | /todos | Get all todos |
-| GET | /todos/:id | Get todo by ID |
-| POST | /todos | Create a todo |
-| PUT | /todos/:id | Update a todo |
-| DELETE | /todos/:id | Delete a todo |
+| Method | Endpoint     | Description              |
+| ------ | ------------ | ------------------------ |
+| GET    | `/todos`     | Retrieve all todos       |
+| GET    | `/todos/:id` | Retrieve a specific todo |
+| POST   | `/todos`     | Create a new todo        |
+| PUT    | `/todos/:id` | Update an existing todo  |
+| DELETE | `/todos/:id` | Delete a todo            |
 
 ---
 
-## 📸 Application
+## 📸 Application Screenshots
 
-- Add Todo
-- Delete Todo
-- Toggle Complete
-- View Todo Details
+Add screenshots here before submission.
+
+
+
+### Todo Details Page
+![alt text](image.png)
+
+
+---
+
+## 🎯 Future Enhancements
+
+* Edit existing todos
+* Sort todos by title or status
+* Due date support
+* Priority levels
+* Dark/Light mode
+* Persistent database (MongoDB/MySQL)
+* User authentication
 
 ---
 

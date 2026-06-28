@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "19fac07e-9077-48e7-84b0-47f18dd09f8a",
+    "title": "learn html",
+    "description": "take 3 hrs per day ",
+    "completed": true
+  },
+  {
+    "id": "938aaeff-8a0d-4590-b098-7398d4fdf547",
+    "title": "react",
+    "description": "learn fundamentals of react",
+    "completed": false
+  }
+]
